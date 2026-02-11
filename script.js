@@ -101,10 +101,13 @@ function addWord() {
     displayWordBank();
 }
 
+// Bug#5: When a word is edited the word is deleted instead of appended back into the word bank
+// Fix: Set the new word into the same index in the word bank.
 function editWord(index) {
     const newWord = prompt('Edit word:', wordBank[index]);
     if (newWord) {
         wordBank.splice(index, 1);
+        wordBank[index] = newWord;
         saveWordBank();
         displayWordBank();
     }
