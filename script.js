@@ -218,8 +218,10 @@ function updateWrongLetters() {
     }
 }
 
+// Bug#1: Lives were displaying 1 extra and didn't align with the max value.
+// Fix: Updated the code to properly display the max.
 function updateLives() {
-    const livesLeft = gameState.maxWrong - gameState.wrongGuesses + 1;
+    const livesLeft = gameState.maxWrong - gameState.wrongGuesses;
     document.getElementById('livesLeft').textContent = livesLeft;
 }
 
