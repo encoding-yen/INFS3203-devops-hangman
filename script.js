@@ -106,15 +106,17 @@ function addWord() {
 function editWord(index) {
     const newWord = prompt('Edit word:', wordBank[index]);
     if (newWord) {
-        wordBank.splice(index, 1);
         wordBank[index] = newWord;
         saveWordBank();
         displayWordBank();
     }
 }
 
+// Bug#6: The delete button does not delete the word.
+// Fix: Added the splice method to remove the word.
 function deleteWord(index) {
     if (confirm('Are you sure you want to delete this word?')) {
+        wordBank.splice(index, 1);
         saveWordBank();
         displayWordBank();
     }
