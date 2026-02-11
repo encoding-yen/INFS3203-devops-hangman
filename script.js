@@ -175,8 +175,13 @@ function nextRound() {
     updateCurrentPlayer();
 }
 
+// Bug#2: The keyboard should dim out the letters that have already been guessed.
+// Fix: Added a way to get the buttons by id and disable them when selected.
 function guessLetter(letter) {
-    if (!gameState.gameActive) return;
+    document.getElementById('key-' + letter).disabled = true;
+    if (!gameState.gameActive){
+        return;
+    }
     
     if (gameState.guessedLetters.includes(letter)) {
         return;
